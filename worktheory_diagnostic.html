@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>People Strategy Diagnostic — WorkTheory Co.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal:       #1A5C6B;
+      --teal-dark:  #134756;
+      --teal-deep:  #0D3440;
+      --sage:       #7BAE9F;
+      --sage-light: #A8C9C1;
+      --off-white:  #F7F7F5;
+      --cream:      #F0EDE8;
+      --dark:       #1A1A1A;
+      --mid:        #4A4A4A;
+      --light:      #8A8A8A;
+      --rule:       #D4CFC8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Trebuchet MS', 'Lucida Grande', sans-serif;
+      background: var(--off-white);
+      color: var(--dark);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── HEADER ── */
+    .site-header {
+      background: var(--teal-deep);
+      padding: 18px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .site-header .logo {
+      font-family: 'Trebuchet MS', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .site-header .tagline {
+      font-family: 'Libre Baskerville', serif;
+      font-style: italic;
+      font-size: 13px;
+      color: var(--sage-light);
+      letter-spacing: 0.02em;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--teal);
+      position: relative;
+      overflow: hidden;
+      padding: 96px 48px 80px;
+      text-align: center;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 15% 50%, rgba(123,174,159,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 60% at 85% 20%, rgba(255,255,255,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--sage-light);
+      margin-bottom: 24px;
+      padding: 6px 16px;
+      border: 1px solid rgba(123,174,159,0.4);
+      border-radius: 2px;
+    }
+    .hero h1 {
+      font-family: 'Libre Baskerville', serif;
+      font-size: clamp(36px, 5vw, 58px);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin-bottom: 20px;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-sub {
+      font-family: 'Libre Baskerville', serif;
+      font-style: italic;
+      font-size: 18px;
+      color: var(--sage-light);
+      margin-bottom: 40px;
+    }
+    .hero-rule {
+      width: 48px;
+      height: 2px;
+      background: var(--sage);
+      margin: 0 auto 40px;
+    }
+    .hero-intro {
+      max-width: 640px;
+      margin: 0 auto;
+      font-size: 17px;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.75;
+    }
+
+    /* ── MAIN CONTENT ── */
+    .content {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ── SECTION LABELS ── */
+    .section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .section:last-child { border-bottom: none; }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Libre Baskerville', serif;
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 700;
+      color: var(--teal);
+      line-height: 1.2;
+      margin-bottom: 32px;
+    }
+    .section-body {
+      font-size: 16px;
+      color: var(--mid);
+      line-height: 1.8;
+      max-width: 680px;
+    }
+
+    /* ── WHO IT'S FOR ── */
+    .audience-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .audience-item {
+      background: #fff;
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--sage);
+      padding: 20px 24px;
+      font-size: 15px;
+      color: var(--mid);
+      line-height: 1.6;
+    }
+
+    /* ── PHASES ── */
+    .phases {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 32px;
+      border: 1px solid var(--rule);
+      overflow: hidden;
+    }
+    .phase {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      border-bottom: 1px solid var(--rule);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .phase.visible { opacity: 1; transform: translateY(0); }
+    .phase:last-child { border-bottom: none; }
+    .phase-time {
+      background: var(--teal);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .phase:nth-child(2) .phase-time { background: var(--teal-dark); }
+    .phase:nth-child(3) .phase-time { background: var(--teal-deep); }
+    .phase-mins {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+    .phase-name {
+      font-family: 'Libre Baskerville', serif;
+      font-style: italic;
+      font-size: 13px;
+      color: var(--sage-light);
+    }
+    .phase-content {
+      background: #fff;
+      padding: 28px 32px;
+    }
+    .phase-heading {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 8px;
+      letter-spacing: 0.01em;
+    }
+    .phase-desc {
+      font-size: 14px;
+      color: var(--mid);
+      line-height: 1.7;
+    }
+
+    /* ── DELIVERABLES ── */
+    .deliverables {
+      list-style: none;
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .deliverables li {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      font-size: 15px;
+      color: var(--mid);
+      line-height: 1.6;
+    }
+    .deliverables li::before {
+      content: '';
+      flex-shrink: 0;
+      width: 6px;
+      height: 6px;
+      background: var(--sage);
+      border-radius: 50%;
+      margin-top: 8px;
+    }
+
+    /* ── PRICING ── */
+    .pricing-block {
+      background: var(--teal);
+      position: relative;
+      overflow: hidden;
+      padding: 56px 48px;
+      text-align: center;
+      margin: 64px 0 0;
+    }
+    .pricing-block::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 100% at 80% 0%, rgba(123,174,159,0.2) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .price-amount {
+      font-family: 'Libre Baskerville', serif;
+      font-size: clamp(52px, 8vw, 80px);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .price-gst {
+      font-size: 14px;
+      color: var(--sage-light);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .price-rule {
+      width: 40px;
+      height: 1px;
+      background: rgba(123,174,159,0.5);
+      margin: 0 auto 24px;
+    }
+    .price-includes {
+      font-size: 15px;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+    .price-credit {
+      display: inline-block;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 12px 24px;
+      font-size: 14px;
+      color: #fff;
+      line-height: 1.6;
+      max-width: 520px;
+    }
+    .price-credit strong {
+      color: var(--sage-light);
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      padding: 80px 0 48px;
+      text-align: center;
+    }
+    .cta-section .section-title {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .cta-lead {
+      font-size: 16px;
+      color: var(--mid);
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+    .cta-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--teal);
+      color: #fff;
+      font-family: 'Trebuchet MS', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 16px 36px;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .btn-primary:hover {
+      background: var(--teal-dark);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      display: inline-block;
+      background: transparent;
+      color: var(--teal);
+      font-family: 'Trebuchet MS', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 15px 36px;
+      border: 2px solid var(--teal);
+      text-decoration: none;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+    .btn-secondary:hover {
+      background: var(--teal);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+    .cta-note {
+      margin-top: 20px;
+      font-size: 13px;
+      color: var(--light);
+      font-style: italic;
+    }
+
+    /* ── FOOTER ── */
+    .site-footer {
+      background: var(--teal-deep);
+      padding: 32px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .site-footer .logo {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .site-footer .contact {
+      font-size: 13px;
+      color: var(--sage-light);
+    }
+    .site-footer .gst-note {
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+      font-style: italic;
+    }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 680px) {
+      .site-header { padding: 16px 24px; flex-direction: column; gap: 4px; text-align: center; }
+      .hero { padding: 64px 24px 56px; }
+      .content { padding: 0 20px; }
+      .audience-grid { grid-template-columns: 1fr; }
+      .phase { grid-template-columns: 120px 1fr; }
+      .phase-time { padding: 20px 12px; }
+      .pricing-block { padding: 48px 24px; }
+      .cta-buttons { flex-direction: column; align-items: center; }
+      .site-footer { padding: 24px; flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="logo">WorkTheory Co.</div>
+    <div class="tagline">Better Work by Design</div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-eyebrow">People Strategy</div>
+    <h1>People Strategy Diagnostic</h1>
+    <div class="hero-sub">A 90-minute session for founders and leadership teams</div>
+    <div class="hero-rule"></div>
+    <p class="hero-intro">Most people challenges don't start as HR problems. They start as unclear decisions, misaligned structures, and leadership teams that are too close to the issue to see it clearly. This session gives you an independent, senior perspective on what's actually happening — and what to do about it.</p>
+  </section>
+
+  <!-- MAIN -->
+  <main class="content">
+
+    <!-- WHO IT'S FOR -->
+    <section class="section fade-up">
+      <div class="section-label">Who it's for</div>
+      <div class="section-title">Is this right for you?</div>
+      <div class="audience-grid">
+        <div class="audience-item">Founders or CEOs thinking about their first dedicated people hire</div>
+        <div class="audience-item">Leadership teams that have outgrown their current HR setup</div>
+        <div class="audience-item">Organisations navigating growth, change, or a people challenge they haven't been able to crack</div>
+        <div class="audience-item">Anyone considering a fractional people strategy partnership and wanting to understand their starting point first</div>
+      </div>
+    </section>
+
+    <!-- WHAT HAPPENS -->
+    <section class="section fade-up">
+      <div class="section-label">The session</div>
+      <div class="section-title">What happens in 90 minutes</div>
+      <div class="phases">
+        <div class="phase">
+          <div class="phase-time">
+            <div class="phase-mins">0 – 15 min</div>
+            <div class="phase-name">Context</div>
+          </div>
+          <div class="phase-content">
+            <div class="phase-heading">Where you are and where you're heading</div>
+            <div class="phase-desc">We start with what matters to you — the business context, your growth stage, and the people challenges on your mind. No questionnaire, no homework. Just a real conversation.</div>
+          </div>
+        </div>
+        <div class="phase">
+          <div class="phase-time">
+            <div class="phase-mins">15 – 60 min</div>
+            <div class="phase-name">Diagnose</div>
+          </div>
+          <div class="phase-content">
+            <div class="phase-heading">What's working, what isn't, and where the risk sits</div>
+            <div class="phase-desc">Working across five areas — strategy, culture, structure, people systems, and employment risk — we identify what's holding you back and where your biggest opportunities are. This is where the session earns its value.</div>
+          </div>
+        </div>
+        <div class="phase">
+          <div class="phase-time">
+            <div class="phase-mins">60 – 90 min</div>
+            <div class="phase-name">Direction</div>
+          </div>
+          <div class="phase-content">
+            <div class="phase-heading">Clear priorities and a practical next step</div>
+            <div class="phase-desc">You leave knowing your top three people priorities, what to address first, and what kind of support would make the most difference. No ambiguity.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DELIVERABLES -->
+    <section class="section fade-up">
+      <div class="section-label">What you receive</div>
+      <div class="section-title">Everything included</div>
+      <ul class="deliverables">
+        <li>A focused 90-minute session with a senior people strategist</li>
+        <li>A written People Priorities Brief delivered within 48 hours</li>
+        <li>Your top three priorities, clearly named and ranked</li>
+        <li>An honest assessment of where your employment risk sits</li>
+        <li>Practical recommendations on next steps — with no obligation to continue</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- PRICING -->
+  <div class="pricing-block fade-up">
+    <div class="price-amount">$695</div>
+    <div class="price-gst">+ GST</div>
+    <div class="price-rule"></div>
+    <div class="price-includes">Includes the 90-minute session and your written People Priorities Brief.</div>
+    <div class="price-credit">
+      <strong>Retainer credit:</strong> If you proceed to a retainer within 30 days, this investment is credited in full against your first month.
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <main class="content">
+    <section class="cta-section fade-up">
+      <div class="section-title">Ready to get started?</div>
+      <p class="cta-lead">Not sure if this is the right move? Start with a free 15-minute call — we'll figure it out together.</p>
+      <div class="cta-buttons">
+        <a href="mailto:hello@worktheory.co.nz?subject=People Strategy Diagnostic" class="btn-primary">Book the diagnostic — $695</a>
+        <a href="mailto:hello@worktheory.co.nz?subject=15-minute discovery call" class="btn-secondary">Free 15-min call first</a>
+      </div>
+      <div class="cta-note">No pressure, no sales pitch. Just a real conversation.</div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="logo">WorkTheory Co.</div>
+    <div class="contact">hello@worktheory.co.nz &nbsp;·&nbsp; worktheory.co.nz</div>
+    <div class="gst-note">All prices NZD excl. GST</div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+            if (entry.target.classList.contains('phases')) {
+              entry.target.querySelectorAll('.phase').forEach((p, i) => {
+                setTimeout(() => p.classList.add('visible'), i * 120);
+              });
+            }
+          }, 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+    document.querySelectorAll('.phase').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
